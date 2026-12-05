@@ -4,27 +4,30 @@ import { ArrowLeft, ArrowUpRight, Workflow } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { ProjectPreview } from '@/components/ui/project-card'
 import { Schedule } from '@/components/ui/schedule'
-import { allProjects } from '@/lib/portfolio'
+import { caseStudyFeatures, caseStudyProjects, sourceNotes } from '@/lib/case-studies'
 
 type RouteProps = { params: Promise<{ id: string }> }
 
 export function generateStaticParams() {
-  return allProjects.map(({ id }) => ({ id }))
+  return caseStudyProjects.map(({ id }) => ({ id }))
 }
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { id } = await params
-  const project = allProjects.find(item => item.id === id)
+  const project = caseStudyProjects.find(item => item.id === id)
   return project ? { title: `${project.title} | Rajath K`, description: project.summary } : {}
 }
 
 export default async function ProjectPage({ params }: RouteProps) {
   const { id } = await params
-  const project = allProjects.find(item => item.id === id)
+  const project = caseStudyProjects.find(item => item.id === id)
   if (!project) notFound()
 
+  const features = caseStudyFeatures[id] ?? []
+  const back = id === "lead-crm" || id === "pixel-perfect" ? { href: "/#experience", label: "Back to experience" } : { href: `/#${id}`, label: "Back to projects" }
+
   return <main className="container case-study">
-    <a className="text-link" href={`/#${project.id}`}><ArrowLeft aria-hidden="true" /> Back to projects</a>
+    <a className="text-link" href={back.href}><ArrowLeft aria-hidden="true" /> {back.label}</a>
     <header className="case-study-header">
       <p className="category">{project.category} <span className="date">· {project.date}</span></p>
       <h1>{project.title}</h1>
@@ -51,16 +54,24 @@ export default async function ProjectPage({ params }: RouteProps) {
         </figure>}
       </div>
     </div>
-    {project.screenshots?.length ? <section className="case-study-gallery" aria-labelledby="screenshots-title">
-      <h2 id="screenshots-title">Frontend snapshots</h2>
-      <div className="case-study-screenshots">
-        {project.screenshots.map(snapshot => <figure key={snapshot.src}>
-          <a href={snapshot.src} aria-label={`Open full-size screenshot: ${snapshot.caption}`}>
-            <ProjectPreview snapshot={snapshot} sizes="(max-width: 760px) 100vw, 900px" />
-          </a>
-          <figcaption>{snapshot.caption}</figcaption>
-        </figure>)}
-      </div>
-    </section> : null}
+    {features.length > 0 && <section className="case-study-gallery" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title">Feature walkthrough</h2>
+      {features.length >= 3 && <ul className="case-study-index" aria-label="Walkthrough sections">
+        {features.map(({ title }, index) => <li key={title}><a href={`#feature-${index + 1}`}>{title}</a></li>)}
+      </ul>}
+      {features.map(({ title, detail, images }, index) => <section className="case-study-feature" key={title} aria-labelledby={`feature-${index + 1}`}>
+        <h3 id={`feature-${index + 1}`}>{title}</h3>
+        <p>{detail}</p>
+        {images.length > 0 && <div className="case-study-screenshots">
+          {images.map(snapshot => <figure key={snapshot.src} className={snapshot.height && snapshot.height > (snapshot.width ?? 1440) ? 'portrait-snapshot' : undefined}>
+            <a href={snapshot.src} aria-label={`Open full-size screenshot: ${snapshot.caption}`}>
+              <ProjectPreview snapshot={snapshot} sizes="(max-width: 760px) 100vw, 600px" />
+            </a>
+            <figcaption>{snapshot.caption}</figcaption>
+          </figure>)}
+        </div>}
+      </section>)}
+    </section>}
+    {sourceNotes[id] && <p className="case-study-note">{sourceNotes[id]}</p>}
   </main>
 }

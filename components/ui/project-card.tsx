@@ -6,7 +6,7 @@ import { ParallaxComponent } from '@/components/ui/parallax-scrolling'
 import type { Project, ProjectSnapshot } from '@/lib/portfolio'
 
 export function ProjectPreview({ snapshot, sizes }: { snapshot: ProjectSnapshot; sizes: string }) {
-  return <Image src={snapshot.src} alt={snapshot.caption} width={1440} height={900} sizes={sizes} />
+  return <Image src={snapshot.src} alt={snapshot.caption} width={snapshot.width ?? 1440} height={snapshot.height ?? 900} sizes={sizes} />
 }
 
 export function ProjectCard({ project }: { project: Project }) {

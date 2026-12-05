@@ -19,20 +19,18 @@ export function Greeting() {
     <span className="sr-only" lang="kn">{profile.greetings[0].text}</span>
     <span className="greeting-window" aria-hidden="true">
       {profile.greetings.map(word => <span className="greeting-sizer" key={word.lang} lang={word.lang}>{word.text}</span>)}
-      {reduceMotion ? <span lang={greeting.lang}>{greeting.text}</span> : (
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={greeting.lang}
-            lang={greeting.lang}
-            initial={{ y: '100%', opacity: 0 }}
-            animate={{ y: '0%', opacity: 1 }}
-            exit={{ y: '-100%', opacity: 0 }}
-            transition={{ duration: 0.5, ease: 'easeInOut' }}
-          >
-            {greeting.text}
-          </motion.span>
-        </AnimatePresence>
-      )}
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={greeting.lang}
+          lang={greeting.lang}
+          initial={{ y: '100%', opacity: 0 }}
+          animate={{ y: '0%', opacity: 1 }}
+          exit={{ y: '-100%', opacity: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.5, ease: 'easeInOut' }}
+        >
+          {greeting.text}
+        </motion.span>
+      </AnimatePresence>
     </span>
   </div>
 }

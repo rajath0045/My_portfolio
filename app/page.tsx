@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { CanvasLight, Greeting, Portrait } from '@/components/ui/hero-interactions'
 import { buttonVariants } from '@/components/ui/button'
@@ -68,7 +69,7 @@ export default function Home() {
         <div className="section-heading"><h2 id="experience-title">Experience</h2></div>
         <ul className="entry-list">{experience.map(item => <li key={item.company}>
           <div><h3>{item.company}</h3><p className="assignment">{item.title}</p><p>{item.detail}</p></div>
-          <div className="entry-side"><span className="date">{item.date}</span>{item.link && <ExternalLink href={item.link}>Live</ExternalLink>}</div>
+          <div className="entry-side"><span className="date">{item.date}</span><Link className="text-link" href={`/projects/${item.projectId}`}>View case study <ArrowUpRight aria-hidden="true" /></Link>{item.link && <ExternalLink href={item.link}>Live</ExternalLink>}</div>
         </li>)}</ul>
       </section>
 

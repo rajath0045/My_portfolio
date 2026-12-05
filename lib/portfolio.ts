@@ -1,4 +1,4 @@
-export type ProjectSnapshot = { src: string; caption: string }
+export type ProjectSnapshot = { src: string; caption: string; width?: number; height?: number }
 
 export type Project = {
   id: string
@@ -164,9 +164,9 @@ export const moreProjects: Project[] = [
 
 export const allProjects = [smartforge, ...projects, ...moreProjects]
 
-export const experience: (ListEntry & { company: string })[] = [
-  { company: 'Infotech Services', title: 'Frontend Development Assignment', date: 'August 2026', detail: 'I turned a Figma landing page into a responsive HTML, CSS, and JavaScript site with accessible navigation, then deployed it on Netlify.', link: 'https://fastidious-cascaron-376046.netlify.app/' },
-  { company: 'Sankar Group', title: 'Full-Stack CRM Development Assignment', date: 'May 2026', detail: 'I built a React, Express, and PostgreSQL CRM for tracking and filtering leads from Call, WhatsApp, and Field channels.' },
+export const experience: (ListEntry & { company: string; projectId: string })[] = [
+  { projectId: 'pixel-perfect', company: 'Infotech Services', title: 'Frontend Development Assignment', date: 'August 2026', detail: 'I turned a Figma landing page into a responsive HTML, CSS, and JavaScript site with accessible navigation, then deployed it on Netlify.', link: 'https://fastidious-cascaron-376046.netlify.app/' },
+  { projectId: 'lead-crm', company: 'Sankar Group', title: 'Full-Stack CRM Development Assignment', date: 'May 2026', detail: 'I built a React, Express, and PostgreSQL CRM for tracking and filtering leads from Call, WhatsApp, and Field channels.' },
 ]
 
 export const credentials: ListEntry[] = [
