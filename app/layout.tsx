@@ -28,7 +28,7 @@ const devanagari = localFont({
 })
 
 export const metadata: Metadata = {
-  icons: { icon: '/rk.png' },
+  icons: { icon: '/rk-sage.svg' },
   title: 'Rajath K | Software Engineer · Full-stack · Applied AI',
   description: 'I’m Rajath K, a Computer Science and Business Systems undergraduate in Bengaluru. Explore my work in software engineering, full-stack development, and applied AI.',
 }

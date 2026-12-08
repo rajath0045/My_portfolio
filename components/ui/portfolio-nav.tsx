@@ -34,7 +34,7 @@ export function PortfolioNav() {
   return <header className="site-header">
     <div className="container header-inner">
       <Link href="#home" className="monogram" aria-label="Rajath K, home">
-        <Image src="/rk.png" alt="" width={64} height={37} priority unoptimized />
+        <Image src="/rk-sage.svg" alt="" width={64} height={37} priority unoptimized />
       </Link>
       <nav className="primary-nav" aria-label="Main navigation">
         {navigation.map(({ label, href, id }) => <Link key={id} href={href} aria-current={activeSection === id ? 'location' : undefined}>

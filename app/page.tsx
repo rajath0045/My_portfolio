@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
-import { CanvasLight, Greeting, Portrait } from '@/components/ui/hero-interactions'
+import { Greeting, Portrait } from '@/components/ui/hero-interactions'
 import { TechnologyMarquee } from '@/components/ui/technology-marquee'
 import { CopyPhone } from '@/components/ui/contact'
 import { CapabilityExplorer } from '@/components/ui/capability-explorer'
-import { PortfolioNav } from '@/components/ui/portfolio-nav'
-import { ProjectExplorer } from '@/components/ui/project-explorer'
+import { StudioMenu } from '@/components/ui/studio-menu'
+import { disciplines } from '@/lib/disciplines'
 import { credentials, education, experience, profile } from '@/lib/portfolio'
 
 const journey = [
@@ -54,10 +54,17 @@ const contactMethods = [
 export default function Home() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <PortfolioNav />
+    <div aria-hidden="true" className="opening-mark">
+      <div className="opening-stack">{['Rajath K', ...disciplines.map(room => room.title)].map(label =>
+        <span key={label}>{label}</span>
+      )}</div>
+      <div className="opening-count">Entering the studio</div>
+      <div className="opening-track" />
+    </div>
+    <StudioMenu rooms={disciplines.map(({ id, title }) => ({ id, title }))} />
     <main id="main">
       <section className="hero" id="home" aria-labelledby="hero-title">
-        <CanvasLight />
+
         <div className="container hero-layout">
           <div className="hero-copy">
             <p className="hero-kicker"><span className="status-dot" /> Bengaluru, India <span className="hero-kicker-divider">/</span> Software engineer</p>
@@ -76,10 +83,25 @@ export default function Home() {
           <figure className="hero-figure">
             <div className="portrait-mat"><Portrait /></div>
             <figcaption><span><MapPin aria-hidden="true" /> {profile.location}</span><span>Computer Science & Business Systems</span></figcaption>
-            <span className="portrait-index" aria-hidden="true">RK / 01</span>
+            <details className="portrait-details"><summary>My toolkit</summary><p>React · TypeScript · Python<br />Full-stack development and applied AI</p></details>
           </figure>
         </div>
-        <a className="scroll-cue" href="#capabilities"><span>Scroll to explore</span><ArrowDown aria-hidden="true" /></a>
+        <a className="scroll-cue" href="#work"><span>Scroll to explore</span><ArrowDown aria-hidden="true" /></a>
+      </section>
+
+      <section className="studio-wall" id="work" aria-labelledby="work-title">
+        <div className="container">
+          <p className="eyebrow">Selected work</p>
+          <h2 id="work-title">Inside my studio.</h2>
+          <div className="door-wall">{disciplines.map(room => (
+            <Link key={room.id} className="studio-door" href={'/work/' + room.id}>
+              <span className="door-frame" aria-hidden="true">
+                <span className="door-panel"><span className="door-window" /><span className="door-handle" /></span>
+              </span>
+              <span className="door-label"><small>{room.projects.length} projects</small><strong>{room.title}</strong><span aria-hidden="true">↗</span></span>
+            </Link>
+          ))}</div>
+        </div>
       </section>
 
       <section className="toolbelt" aria-labelledby="toolbelt-title">
@@ -95,16 +117,6 @@ export default function Home() {
             <p>I work across the product surface and the systems behind it. Explore the areas I use most and the projects where they come together.</p>
           </header>
           <CapabilityExplorer />
-        </div>
-      </section>
-
-      <section className="section-block work-section" id="work" aria-labelledby="work-title">
-        <div className="container">
-          <header className="section-intro section-intro-inline">
-            <div><p className="eyebrow">02 / Selected work</p><h2 id="work-title">Built to make<br /><span>work clearer.</span></h2></div>
-            <p>Choose a project to see the interface, the problem it addresses, and the engineering decisions behind it.</p>
-          </header>
-          <ProjectExplorer />
         </div>
       </section>
 
@@ -148,6 +160,6 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <footer className="site-footer"><div className="container site-footer-inner"><a href="#home" className="footer-mark" aria-label="Back to top"><Image src="/rk.png" alt="" width={48} height={28} unoptimized /> <span>Rajath K</span></a><span>Software Engineer · Bengaluru, India</span><a href="#home">Back to top <ArrowUpRight aria-hidden="true" /></a></div></footer>
+    <footer className="site-footer"><div className="container site-footer-inner"><a href="#home" className="footer-mark" aria-label="Back to top"><Image src="/rk-sage.svg" alt="" width={48} height={28} unoptimized /> <span>Rajath K</span></a><span>Software Engineer · Bengaluru, India</span><a href="#home">Back to top <ArrowUpRight aria-hidden="true" /></a></div></footer>
   </>
 }

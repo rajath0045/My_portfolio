@@ -1,3 +1,4 @@
+import { disciplines } from '@/lib/disciplines'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, Workflow } from 'lucide-react'
@@ -24,7 +25,8 @@ export default async function ProjectPage({ params }: RouteProps) {
   if (!project) notFound()
 
   const features = caseStudyFeatures[id] ?? []
-  const back = { href: `/#${id}`, label: "Back to projects" }
+  const room = disciplines.find(item => item.projects.some(entry => entry.id === id))
+  const back = { href: room ? `/work/${room.id}#${id}` : "/#work", label: room?.title ?? "All disciplines" }
 
   return <main className="container case-study">
     <a className="text-link" href={back.href}><ArrowLeft aria-hidden="true" /> {back.label}</a>
