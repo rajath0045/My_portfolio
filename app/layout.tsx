@@ -29,8 +29,8 @@ const devanagari = localFont({
 
 export const metadata: Metadata = {
   icons: { icon: '/rk.png' },
-  title: 'Rajath K | Full-stack Developer & Applied AI',
-  description: 'I’m Rajath K, a Computer Science and Business Systems undergraduate in Bengaluru. Explore my work in full-stack engineering, data-driven applications, and applied AI.',
+  title: 'Rajath K | Software Engineer · Full-stack · Applied AI',
+  description: 'I’m Rajath K, a Computer Science and Business Systems undergraduate in Bengaluru. Explore my work in software engineering, full-stack development, and applied AI.',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

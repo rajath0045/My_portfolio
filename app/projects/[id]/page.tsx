@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: RouteProps) {
   if (!project) notFound()
 
   const features = caseStudyFeatures[id] ?? []
-  const back = id === "lead-crm" || id === "pixel-perfect" ? { href: "/#experience", label: "Back to experience" } : { href: `/#${id}`, label: "Back to projects" }
+  const back = { href: `/#${id}`, label: "Back to projects" }
 
   return <main className="container case-study">
     <a className="text-link" href={back.href}><ArrowLeft aria-hidden="true" /> {back.label}</a>

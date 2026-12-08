@@ -18,7 +18,7 @@ export type Project = {
 export const profile = {
   name: 'Rajath K',
   initials: 'RK',
-  role: 'Full-stack developer · Applied AI',
+  role: 'Software Engineer · Full-stack · Applied AI',
   intro: 'I build web applications that help people make decisions with data. I work across React interfaces, backend APIs, and databases, and I’m especially interested in how AI agents can use those systems.',
   location: 'Bengaluru, India',
   portrait: '/rajath.jpg',

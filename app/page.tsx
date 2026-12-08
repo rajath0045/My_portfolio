@@ -1,30 +1,52 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
 import { CanvasLight, Greeting, Portrait } from '@/components/ui/hero-interactions'
-import { buttonVariants } from '@/components/ui/button'
 import { TechnologyMarquee } from '@/components/ui/technology-marquee'
-import { ProjectCard } from '@/components/ui/project-card'
 import { CopyPhone } from '@/components/ui/contact'
-import { credentials, education, experience, profile, skills } from '@/lib/portfolio'
-import { disciplines } from '@/lib/disciplines'
+import { CapabilityExplorer } from '@/components/ui/capability-explorer'
+import { PortfolioNav } from '@/components/ui/portfolio-nav'
+import { ProjectExplorer } from '@/components/ui/project-explorer'
+import { credentials, education, experience, profile } from '@/lib/portfolio'
 
-function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <a className="text-link" href={href}>{children}<ArrowUpRight aria-hidden="true" /></a>
-}
-
-const pageNavigation = [
-  ['Web', '#web-development'],
-  ['Applied AI', '#applied-ai'],
-  ['Product design', '#ui-ux-design'],
-  ['My story', '#experience'],
-  ['About', '#about'],
-  ['Contact', '#contact'],
-] as const
+const journey = [
+  ...experience.map(item => ({
+    date: item.date,
+    title: item.title,
+    context: item.company,
+    detail: item.detail,
+    projectId: item.projectId,
+    link: item.link,
+  })),
+  ...credentials.map(item => ({
+    date: item.date,
+    title: item.title,
+    context: 'Certification',
+    detail: item.detail,
+    projectId: undefined,
+    link: item.link,
+  })),
+  {
+    date: 'Feb 2025',
+    title: 'Office Seat Occupancy Planner',
+    context: 'Hack-A-League 3.0',
+    detail: 'A workspace allocation workflow developed during a 24-hour national hackathon.',
+    projectId: 'seat-planner',
+    link: undefined,
+  },
+  {
+    date: education.date,
+    title: education.degree,
+    context: education.school,
+    detail: `Computer Science and Business Systems · CGPA ${education.cgpa}`,
+    projectId: undefined,
+    link: undefined,
+  },
+]
 
 const contactMethods = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
-  { label: 'Phone', value: profile.phone, href: null, icon: null },
+  { label: 'Phone', value: profile.phone, href: null, icon: Phone },
   { label: 'GitHub', value: profile.github.replace('https://', ''), href: profile.github, icon: Github },
   { label: 'LinkedIn', value: profile.linkedin.replace('https://www.', ''), href: profile.linkedin, icon: Linkedin },
 ] as const
@@ -32,105 +54,100 @@ const contactMethods = [
 export default function Home() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header" id="top">
-      <div className="container header-inner">
-        <a href="#top" className="monogram" aria-label="Rajath K, home"><Image src="/rk.png" alt="" width={64} height={37} unoptimized /></a>
-        <nav aria-label="Main navigation">{pageNavigation.map(([label, href]) => <a key={href} href={href}>{label}{label === 'Contact' && <ArrowUpRight aria-hidden="true" />}</a>)}</nav>
-      </div>
-    </header>
+    <PortfolioNav />
     <main id="main">
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero" id="home" aria-labelledby="hero-title">
         <CanvasLight />
-        <div className="container hero-inner">
-          <div className="hero-content">
+        <div className="container hero-layout">
+          <div className="hero-copy">
+            <p className="hero-kicker"><span className="status-dot" /> Bengaluru, India <span className="hero-kicker-divider">/</span> Software engineer</p>
             <Greeting />
-            <h1 id="hero-title">{profile.name.toUpperCase()}</h1>
+            <h1 id="hero-title">RAJATH <span>K</span></h1>
             <p className="hero-role">{profile.role}</p>
             <p className="hero-intro">{profile.intro}</p>
-            <div className="actions hero-actions">
-              <a className={buttonVariants()} href="#disciplines">Explore my work<ArrowDownRight aria-hidden="true" /></a>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#work">Explore selected work <ArrowDownRight aria-hidden="true" /></a>
+              <a className="button button-quiet" href={`mailto:${profile.email}`}>Get in touch <ArrowUpRight aria-hidden="true" /></a>
+            </div>
+            <div className="hero-index" aria-label="Portfolio overview">
+              <span><strong>13</strong> projects</span><span><strong>03</strong> disciplines</span><span><strong>2023–27</strong> B.E.</span>
             </div>
           </div>
           <figure className="hero-figure">
-            <Portrait />
-            <figcaption><MapPin aria-hidden="true" />{profile.location}</figcaption>
+            <div className="portrait-mat"><Portrait /></div>
+            <figcaption><span><MapPin aria-hidden="true" /> {profile.location}</span><span>Computer Science & Business Systems</span></figcaption>
+            <span className="portrait-index" aria-hidden="true">RK / 01</span>
           </figure>
         </div>
+        <a className="scroll-cue" href="#capabilities"><span>Scroll to explore</span><ArrowDown aria-hidden="true" /></a>
+      </section>
+
+      <section className="toolbelt" aria-labelledby="toolbelt-title">
+        <div className="container toolbelt-label"><p id="toolbelt-title" className="eyebrow">A few tools in the stack</p><span>Hover or focus an icon to identify it</span></div>
         <TechnologyMarquee />
       </section>
 
-      <div id="disciplines" className="discipline-work">
-        <section className="container discipline-index" aria-labelledby="discipline-index-title">
-          <div className="discipline-index-heading">
-            <p className="eyebrow">Selected work</p>
-            <h2 id="discipline-index-title">My work, by discipline</h2>
-          </div>
-          <p className="discipline-index-note">Three parts of my practice, each grounded in projects I’ve built and the decisions behind them.</p>
-          <nav className="discipline-doors" aria-label="Explore disciplines">
-            {disciplines.map((discipline, index) => <a key={discipline.id} className="discipline-door" href={`#${discipline.id}`}>
-              <span className="discipline-door-top"><span className="eyebrow">{String(index + 1).padStart(2, '0')} / 03</span><span className="discipline-door-count">{String(discipline.projects.length).padStart(2, '0')} projects</span></span>
-              <span className="discipline-door-title">{discipline.title}</span>
-              <span className="discipline-door-projects">{discipline.projects.slice(0, 2).map(project => project.title).join(' · ')}{discipline.projects.length > 2 && ` · +${discipline.projects.length - 2}`}</span>
-              <ArrowDownRight aria-hidden="true" />
-            </a>)}
-          </nav>
-        </section>
-
-        {disciplines.map((discipline, index) => <section key={discipline.id} className="container discipline-section" id={discipline.id} aria-labelledby={`${discipline.id}-title`}>
-          <header className="discipline-heading">
-            <div className="discipline-title-group">
-              <p className="eyebrow">{discipline.eyebrow}</p>
-              <h2 id={`${discipline.id}-title`}>{discipline.title}</h2>
-            </div>
-            <p className="discipline-intro">{discipline.intro}</p>
-            <a className="discipline-next" href={`#${disciplines[(index + 1) % disciplines.length].id}`} aria-label={`Continue to ${disciplines[(index + 1) % disciplines.length].title}`}>
-              <span>{String(index + 1).padStart(2, '0')} / {String(disciplines.length).padStart(2, '0')}</span><ArrowDown aria-hidden="true" />
-            </a>
+      <section className="section-block capability-section" id="capabilities" aria-labelledby="capabilities-title">
+        <div className="container">
+          <header className="section-intro">
+            <p className="eyebrow">01 / How I build</p>
+            <h2 id="capabilities-title">Engineering,<br /><span>from interface to intelligence.</span></h2>
+            <p>I work across the product surface and the systems behind it. Explore the areas I use most and the projects where they come together.</p>
           </header>
-          <div className="project-grid">
-            {discipline.projects.map(project => <ProjectCard key={project.id} project={project} />)}
-          </div>
-        </section>)}
-      </div>
-
-      <section id="experience" className="section container" aria-labelledby="experience-title">
-        <div className="section-heading"><div><p className="eyebrow">My story</p><h2 id="experience-title">The work behind the work</h2></div><ArrowDown aria-hidden="true" /></div>
-        <ol className="story-timeline">
-          {experience.map(item => <li key={item.company} className="story-entry">
-            <span className="story-date date">{item.date}</span>
-            <div className="story-copy"><p className="assignment">{item.title}</p><h3>{item.company}</h3><p>{item.detail}</p></div>
-            <div className="story-links"><Link className="text-link" href={`/projects/${item.projectId}`}>View case study <ArrowUpRight aria-hidden="true" /></Link>{item.link && <ExternalLink href={item.link}>Live project</ExternalLink>}</div>
-          </li>)}
-          <li className="story-entry">
-            <span className="story-date date">{education.date}</span>
-            <div className="story-copy"><p className="assignment">Education</p><h3>{education.degree}</h3><p>{education.school} · CGPA {education.cgpa}</p></div>
-          </li>
-        </ol>
+          <CapabilityExplorer />
+        </div>
       </section>
 
-      <section id="about" className="section container" aria-labelledby="about-title">
-        <div className="section-heading"><h2 id="about-title">About me</h2></div>
-        <div className="about-grid"><div className="about-statement"><p className="eyebrow">How I work</p><p>I bring interface, backend, and data decisions together to make useful products. My projects show how I approach each part.</p></div><div className="skill-list">{skills.map(group => <div key={group.title}><h3>{group.title}</h3><ul>{group.items.map(([label, href]) => <li key={label}><a href={href}>{label}<ArrowUpRight aria-hidden="true" /></a></li>)}</ul></div>)}</div></div>
-        <div className="credential-list"><h3>Certifications</h3><ul className="entry-list">{credentials.map(item => <li key={item.title}><div><h4>{item.title}</h4><p>{item.detail}</p></div><div className="entry-side"><span className="date">{item.date}</span>{item.link && <ExternalLink href={item.link}>Credential</ExternalLink>}</div></li>)}</ul></div>
+      <section className="section-block work-section" id="work" aria-labelledby="work-title">
+        <div className="container">
+          <header className="section-intro section-intro-inline">
+            <div><p className="eyebrow">02 / Selected work</p><h2 id="work-title">Built to make<br /><span>work clearer.</span></h2></div>
+            <p>Choose a project to see the interface, the problem it addresses, and the engineering decisions behind it.</p>
+          </header>
+          <ProjectExplorer />
+        </div>
       </section>
 
-      <section id="contact" className="contact" aria-labelledby="contact-title">
-        <div className="container contact-inner">
-          <div className="contact-heading"><p className="eyebrow">Contact</p><h2 id="contact-title">Have a project in mind?</h2><p>If you’d like to discuss a project or how I could contribute to your team, send me an email.</p></div>
+      <section className="section-block story-section" id="story" aria-labelledby="story-title">
+        <div className="container">
+          <header className="section-intro section-intro-inline">
+            <div><p className="eyebrow">03 / My journey</p><h2 id="story-title">Learning by<br /><span>making things work.</span></h2></div>
+            <p>A record of my education, project work, and learning milestones so far.</p>
+          </header>
+          <ol className="journey-list">
+            {journey.map((item, index) => <li key={`${item.date}-${item.title}`} className="journey-item">
+              <span className="journey-number">{String(index + 1).padStart(2, '0')}</span>
+              <span className="journey-date">{item.date}</span>
+              <div className="journey-description"><p className="eyebrow">{item.context}</p><h3>{item.title}</h3><p>{item.detail}</p></div>
+              <div className="journey-links">
+                {item.projectId && <Link href={`/projects/${item.projectId}`}>Related project <ArrowUpRight aria-hidden="true" /></Link>}
+                {item.link && <a href={item.link} target="_blank" rel="noreferrer">Open reference <ArrowUpRight aria-hidden="true" /></a>}
+              </div>
+            </li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-block about-section" id="about" aria-labelledby="about-title">
+        <div className="container about-layout">
+          <header className="section-intro"><p className="eyebrow">04 / Beyond the code</p><h2 id="about-title">Understand the problem.<br /><span>Then build the system.</span></h2></header>
+          <div className="about-copy"><p>I tend to begin by asking what decision a product should make easier. That question shapes interfaces like map-first discovery, lending records, case timelines, and finite-capacity schedules.</p><p>I build across the UI, APIs, and data model. I’m especially interested in applied AI when it makes those workflows more traceable and useful.</p><a className="text-link" href="#work">See how that shows up in my projects <ArrowDownRight aria-hidden="true" /></a></div>
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact" aria-labelledby="contact-title">
+        <div className="container contact-layout">
+          <div className="contact-heading"><p className="eyebrow">05 / Contact</p><h2 id="contact-title">Let’s build<br /><span>something useful.</span></h2><p>If you have a project or role in mind, I’d be glad to hear about it.</p><a className="button button-primary" href={`mailto:${profile.email}`}>Email Rajath <ArrowUpRight aria-hidden="true" /></a></div>
           <ul className="contact-methods">
-            {contactMethods.map(({ label, value, href, icon: Icon }) => (
-              <li key={label} className="contact-method">
-                {href && Icon ? <a className="contact-link" href={href}>
-                  <span className="contact-icon"><Icon aria-hidden="true" /></span>
-                  <span className="contact-info"><strong>{label}</strong><span>{value}</span></span>
-                  <ArrowUpRight aria-hidden="true" />
-                </a> : <CopyPhone value={value} />}
-              </li>
-            ))}
+            {contactMethods.map(({ label, value, href, icon: Icon }) => <li key={label} className="contact-method">
+              {href && Icon ? <a className="contact-link" href={href} target={label === 'Email' ? undefined : '_blank'} rel={label === 'Email' ? undefined : 'noreferrer'}>
+                <span className="contact-icon"><Icon aria-hidden="true" /></span><span className="contact-info"><strong>{label}</strong><span>{value}</span></span><ArrowUpRight aria-hidden="true" />
+              </a> : <CopyPhone value={value} />}
+            </li>)}
           </ul>
         </div>
       </section>
     </main>
-    <footer className="container site-footer"><span>{profile.name} · {profile.location}</span><a href="#top">Back to top <ArrowUpRight aria-hidden="true" /></a></footer>
+    <footer className="site-footer"><div className="container site-footer-inner"><a href="#home" className="footer-mark" aria-label="Back to top"><Image src="/rk.png" alt="" width={48} height={28} unoptimized /> <span>Rajath K</span></a><span>Software Engineer · Bengaluru, India</span><a href="#home">Back to top <ArrowUpRight aria-hidden="true" /></a></div></footer>
   </>
 }

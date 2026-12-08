@@ -1,8 +1,8 @@
 import { allProjects, type Project, type ProjectSnapshot } from './portfolio'
 
-type Feature = { title: string; detail: string; images: ProjectSnapshot[] }
+export type ProjectFeature = { title: string; detail: string; images: ProjectSnapshot[] }
 const shot = (file: string, caption: string, width = 1440, height = 900): ProjectSnapshot => ({ src: `/projects/${file}.jpg`, caption, width, height })
-const feature = (title: string, detail: string, ...images: ProjectSnapshot[]): Feature => ({ title, detail, images })
+const feature = (title: string, detail: string, ...images: ProjectSnapshot[]): ProjectFeature => ({ title, detail, images })
 
 const assignments: Project[] = [
   {
@@ -28,7 +28,7 @@ const assignments: Project[] = [
 
 export const caseStudyProjects = [...allProjects, ...assignments]
 
-export const caseStudyFeatures: Record<string, readonly Feature[]> = {
+export const caseStudyFeatures: Record<string, readonly ProjectFeature[]> = {
   smartforge: [
     feature('Control tower and executive dashboard', 'The control tower surfaces operating context and the decisions requiring attention. The executive view connects delivery, output, capacity, penalties and profitability so managers can see the cost of changing a plan.', shot('smartforge', 'Factory control tower'), shot('forge-dashboard', 'Executive dashboard')),
     feature('Orders and capable-to-promise', 'Review the order book, then evaluate a proposed order against routing, capacity and commercial constraints. The acceptance screen explains the recommendation, confidence and financial trade-offs before an order is promised.', shot('forge-orders', 'Order portfolio'), shot('forge-acceptance', 'Order acceptance and financial decision')),
